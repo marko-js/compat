@@ -1,5 +1,11 @@
 # marko-widgets
 
+## 8.1.0
+
+### Minor Changes
+
+- [#38](https://github.com/marko-js/compat/pull/38) [`02180a7`](https://github.com/marko-js/compat/commit/02180a7d15001ea390d680d2b0f36101f9f8e6b9) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Need `@marko/compiler` 5.47 or later and `marko` 5.44.1 or later. `w-bind` and `<widget-types>` now let the compiler choose the module format of the scripts that register widgets. Compiles that share a cache no longer get each other's format.
+
 ## 8.0.20
 
 ### Patch Changes
