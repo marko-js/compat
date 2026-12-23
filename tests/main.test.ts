@@ -432,12 +432,13 @@ for (const api of ["class", "widget"]) {
 }
 
 describe("widget scripts", () => {
-  it("can be read after a compile", () => {
+  it("can be read after compiles that share a cache", () => {
+    const cache = new Map();
     for (const modules of ["cjs", "esm", undefined] as const) {
       const { meta } = compiler.compileSync(
         '<div w-bind="./widget"/>',
         path.join(import.meta.dirname, "widget.marko"),
-        { ...baseConfig, cache: new Map(), output: "dom", modules },
+        { ...baseConfig, cache, output: "dom", modules },
       );
       const [dep] = meta.deps as { code: string }[];
       assert.match(dep.code, modules === "cjs" ? /^require\(/ : /^import /);
