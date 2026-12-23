@@ -1,6 +1,6 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var component = helpers.mount(require.resolve("./index"), {});
-  expect(component.getComponent("something[]").message).to.equal("Hello");
+  assert.equal(component.getComponent("something[]").message, "Hello");
 };

@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -12,15 +12,15 @@ module.exports = function (helpers) {
     simpleDestroyed = true;
   };
 
-  expect(simple != null).to.equal(true);
+  assert.equal(simple != null, true);
 
   widget.setProps({
     showSimple: false,
   });
   widget.update();
 
-  expect(simpleDestroyed).to.equal(true);
-  expect(simple.isDestroyed()).to.equal(true);
+  assert.equal(simpleDestroyed, true);
+  assert.equal(simple.isDestroyed(), true);
 
-  expect(widget.getWidget("simple") == null).to.equal(true);
+  assert.equal(widget.getWidget("simple") == null, true);
 };

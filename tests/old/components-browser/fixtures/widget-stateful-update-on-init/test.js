@@ -1,9 +1,9 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers, done) {
   var widget = helpers.mount(require.resolve("./index"));
   setTimeout(function () {
-    expect(widget.el.innerHTML).to.contain("Mounted: true");
+    assert.ok(widget.el.innerHTML.includes("Mounted: true"));
     done();
   });
 };

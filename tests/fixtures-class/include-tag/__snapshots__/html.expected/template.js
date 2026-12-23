@@ -9,7 +9,7 @@ import _marko_tag from "marko/src/runtime/helpers/render-tag.js";
 import _test from "./components/test.marko";
 import _marko_dynamic_tag from "marko/src/runtime/helpers/dynamic-tag.js";
 import { x as _marko_escapeXml } from "marko/src/runtime/html/helpers/escape-xml.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   out.w("<div class=a>");
@@ -77,33 +77,37 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   }, out, _componentDef, "25");
   out.w("</div>");
   out.w("<div class=n>");
-  var obj = {
-    value: 1
-  };
-  _marko_tag(Test, obj, out, _componentDef, "27");
+  (() => {
+    var obj = {
+      value: 1
+    };
+    _marko_tag(Test, obj, out, _componentDef, "27");
+  })();
   out.w("</div>");
   out.w("<div class=o>");
-  var obj = {
-    value: 1
-  };
-  _marko_tag(Test, {
-    "someMethod": function () {
-      return 1;
-    },
-    get someGetter() {
-      return 1;
-    },
-    [1 + 1]: 2,
-    set someSetter(value) {},
-    "someAsyncMethod": async function () {
-      return 1;
-    },
-    "someGeneratorMethod": function* () {
-      yield 1;
-    },
-    ...obj,
-    "anotherValue": 1
-  }, out, _componentDef, "29");
+  (() => {
+    var obj = {
+      value: 1
+    };
+    _marko_tag(Test, {
+      "someMethod": function () {
+        return 1;
+      },
+      get someGetter() {
+        return 1;
+      },
+      [1 + 1]: 2,
+      set someSetter(value) {},
+      "someAsyncMethod": async function () {
+        return 1;
+      },
+      "someGeneratorMethod": function* () {
+        yield 1;
+      },
+      ...obj,
+      "anotherValue": 1
+    }, out, _componentDef, "29");
+  })();
   out.w("</div>");
   out.w("<div class=p>");
   _marko_tag(Test, {

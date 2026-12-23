@@ -1,9 +1,9 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
-  expect(widget.config).to.deep.equal({
+  assert.deepEqual(widget.config, {
     string: "world",
     number: 12,
     boolean: true,

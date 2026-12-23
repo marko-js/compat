@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var counter = 0;
@@ -7,23 +7,21 @@ module.exports = function (helpers) {
     counter: counter,
   });
 
-  expect(widget.el.querySelector(".unpreserved-counter").innerHTML).to.equal(
+  assert.equal(widget.el.querySelector(".unpreserved-counter").innerHTML, "0");
+  assert.equal(
+    widget.el.querySelector(".preserve").getAttribute("data-counter"),
     "0",
   );
-  expect(
-    widget.el.querySelector(".preserve").getAttribute("data-counter"),
-  ).to.equal("0");
-  expect(widget.el.querySelector(".preserved-counter").innerHTML).to.equal("0");
+  assert.equal(widget.el.querySelector(".preserved-counter").innerHTML, "0");
 
   widget.rerender({
     counter: ++counter,
   });
 
-  expect(widget.el.querySelector(".unpreserved-counter").innerHTML).to.equal(
-    "1",
-  );
-  expect(
+  assert.equal(widget.el.querySelector(".unpreserved-counter").innerHTML, "1");
+  assert.equal(
     widget.el.querySelector(".preserve").getAttribute("data-counter"),
-  ).to.equal("0");
-  expect(widget.el.querySelector(".preserved-counter").innerHTML).to.equal("0");
+    "0",
+  );
+  assert.equal(widget.el.querySelector(".preserved-counter").innerHTML, "0");
 };

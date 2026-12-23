@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
-import glob from "fast-glob";
+
 import { type BuildOptions, build } from "esbuild";
 
-const packagesDir = path.join(__dirname, "../packages");
+const packagesDir = path.join(import.meta.dirname, "../packages");
 
 Promise.all(
   ["compat-utils", "marko-widgets", "compat-v4"].map(async (pkgName) => {
@@ -19,12 +19,10 @@ Promise.all(
       ...Object.keys(pkg.peerDependencies || {}),
     ]);
 
-    const files = glob.stream(["**", "!*.d.ts"], {
-      cwd: srcdir,
-    }) as AsyncIterable<string>;
-
-    for await (const file of files) {
-      if (path.extname(file) === ".ts") {
+    for (const file of await fs.promises.readdir(srcdir, { recursive: true })) {
+      const ext = path.extname(file);
+      if (!ext) continue;
+      if (ext === ".ts") {
         entryPoints.push(path.resolve(srcdir, file));
       } else {
         const outfile = path.join(outdir, file);
@@ -55,6 +53,7 @@ Promise.all(
         bundle: true,
         splitting: true,
         outExtension: { ".js": ".mjs" },
+        supported: { "import-attributes": true },
         external: [...external],
       }),
     ]);

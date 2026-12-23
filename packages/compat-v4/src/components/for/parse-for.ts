@@ -1,24 +1,26 @@
 import { Tokenizer } from "@marko/compat-utils";
 
-export enum ForType {
-  Init,
-  In,
-  From,
-}
+export const ForType = {
+  Init: 0,
+  In: 1,
+  From: 2,
+} as const;
+export type ForType = (typeof ForType)[keyof typeof ForType];
 
-const enum PartType {
-  Id,
-  In,
-  From,
-  To,
-  Step,
-  Init,
-  Test,
-  Update,
-  StatusVar,
-  Separator,
-  Iterator,
-}
+const PartType = {
+  Id: 0,
+  In: 1,
+  From: 2,
+  To: 3,
+  Step: 4,
+  Init: 5,
+  Test: 6,
+  Update: 7,
+  StatusVar: 8,
+  Separator: 9,
+  Iterator: 10,
+} as const;
+type PartType = (typeof PartType)[keyof typeof PartType];
 
 interface Range {
   start: number;
@@ -152,7 +154,7 @@ const forTokenizer = new Tokenizer<ForState>([
 export function parseFor(source: string):
   | undefined
   | {
-      type: ForType.In;
+      type: typeof ForType.In;
       id: Range;
       in: Range;
       statusVar: Range | undefined;
@@ -160,7 +162,7 @@ export function parseFor(source: string):
       iterator: Range | undefined;
     }
   | {
-      type: ForType.From;
+      type: typeof ForType.From;
       id: Range;
       from: Range;
       to: Range | undefined;
@@ -170,7 +172,7 @@ export function parseFor(source: string):
       iterator: Range | undefined;
     }
   | {
-      type: ForType.Init;
+      type: typeof ForType.Init;
       init: Range;
       test: Range;
       update: Range | undefined;

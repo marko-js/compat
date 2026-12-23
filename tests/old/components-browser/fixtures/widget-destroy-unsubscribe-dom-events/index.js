@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = require("marko-widgets").defineComponent({
   template: require.resolve("./template.marko"),
@@ -26,7 +26,7 @@ module.exports = require("marko-widgets").defineComponent({
   },
 
   handleFooLinkMouseOut: function (event, el) {
-    expect(event.target).to.equal(el);
+    assert.equal(event.target, el);
     this.log("#fooLink:mouseout");
   },
 });

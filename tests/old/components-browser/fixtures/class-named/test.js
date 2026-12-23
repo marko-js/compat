@@ -1,7 +1,7 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var component = helpers.mount(require.resolve("./index"), {});
 
-  expect(component.sayHello("Frank")).to.equal("Hello Frank!");
+  assert.equal(component.sayHello("Frank"), "Hello Frank!");
 };

@@ -1,10 +1,10 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
   var helloEl = widget.getEl("hello");
-  expect(helloEl.innerHTML).to.equal("Hello Joe!");
+  assert.equal(helloEl.innerHTML, "Hello Joe!");
 
   widget.el.style.border = "1px solid red";
   widget.el.className = "foo";
@@ -16,11 +16,11 @@ module.exports = function (helpers) {
   widget.setState("name", "Frank");
   widget.update();
 
-  expect(helloEl.innerHTML).to.equal("Hello Frank!");
-  expect(widget.getEl("hello2").getAttribute("class")).to.equal(null);
+  assert.equal(helloEl.innerHTML, "Hello Frank!");
+  assert.equal(widget.getEl("hello2").getAttribute("class"), null);
 
   // Make sure the preserved attributes did not change
-  expect(widget.el.style.border).to.equal("1px solid red");
-  expect(widget.el.className).to.equal("foo");
-  expect(widget.el.querySelector("a").href).to.equal("http://www.foo.com/");
+  assert.equal(widget.el.style.border, "1px solid red");
+  assert.equal(widget.el.className, "foo");
+  assert.equal(widget.el.querySelector("a").href, "http://www.foo.com/");
 };

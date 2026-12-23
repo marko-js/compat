@@ -1,19 +1,19 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
     interactive: true,
   });
 
-  expect(widget.el).to.be.instanceOf(HTMLButtonElement);
+  assert.ok(widget.el instanceof HTMLButtonElement);
 
   widget.setState("interactive", false);
   widget.update();
 
-  expect(widget.el).to.equal(undefined);
+  assert.equal(widget.el, undefined);
 
   widget.setState("interactive", true);
   widget.update();
 
-  expect(widget.el).to.be.instanceOf(HTMLButtonElement);
+  assert.ok(widget.el instanceof HTMLButtonElement);
 };

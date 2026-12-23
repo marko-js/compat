@@ -8,21 +8,17 @@
   <a href="http://typescriptlang.org">
     <img src="https://img.shields.io/badge/%3C%2F%3E-typescript-blue.svg" alt="TypeScript"/>
   </a>
-  <!-- Format -->
-  <a href="https://github.com/prettier/prettier">
-    <img src="https://img.shields.io/badge/styled_with-prettier-ff69b4.svg" alt="Styled with prettier"/>
-  </a>
   <!-- CI -->
-  <a href="https://github.com/marko-js/ssr-to-html/actions/workflows/ci.yml">
-    <img src="https://github.com/marko-js/ssr-to-html/actions/workflows/ci.yml/badge.svg" alt="Build status"/>
+  <a href="https://github.com/marko-js/compat/actions/workflows/ci.yml">
+    <img src="https://github.com/marko-js/compat/actions/workflows/ci.yml/badge.svg" alt="Build status"/>
   </a>
   <!-- Coverage -->
-  <a href="https://codecov.io/gh/marko-js/ssr-to-html">
-    <img src="https://codecov.io/gh/marko-js/ssr-to-html/branch/main/graph/badge.svg?token=TODO"/>
+  <a href="https://codecov.io/gh/marko-js/compat">
+    <img src="https://codecov.io/gh/marko-js/compat/branch/main/graph/badge.svg"/>
   </a>
   <!-- NPM Version -->
-  <a href="https://npmjs.org/package/ssr-to-html">
-    <img src="https://img.shields.io/npm/v/ssr-to-html.svg" alt="NPM Version"/>
+  <a href="https://npmjs.org/package/@marko/compat-v4">
+    <img src="https://img.shields.io/npm/v/@marko/compat-v4.svg" alt="NPM Version"/>
   </a>
 </h1>
 

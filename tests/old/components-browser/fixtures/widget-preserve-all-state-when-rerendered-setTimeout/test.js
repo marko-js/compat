@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers, done) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -11,18 +11,18 @@ module.exports = function (helpers, done) {
   setTimeout(function () {
     widget.setState("count", 100);
     widget.update();
-    expect(widget.state.count).to.equal(100);
-    expect(targetEl.innerHTML).to.contain(
-      "Hello Frank! You have 100 new messages.",
+    assert.equal(widget.state.count, 100);
+    assert.ok(
+      targetEl.innerHTML.includes("Hello Frank! You have 100 new messages."),
     );
   }, 100);
 
   setTimeout(function () {
     widget.setState("count", 200);
     widget.update();
-    expect(widget.state.count).to.equal(200);
-    expect(targetEl.innerHTML).to.contain(
-      "Hello Frank! You have 200 new messages.",
+    assert.equal(widget.state.count, 200);
+    assert.ok(
+      targetEl.innerHTML.includes("Hello Frank! You have 200 new messages."),
     );
     done();
   }, 200);
@@ -30,9 +30,9 @@ module.exports = function (helpers, done) {
   setTimeout(function () {
     widget.setState("count", 0);
     widget.update();
-    expect(widget.state.count).to.equal(0);
-    expect(targetEl.innerHTML).to.contain(
-      "Hello Frank! You have 0 new messages.",
+    assert.equal(widget.state.count, 0);
+    assert.ok(
+      targetEl.innerHTML.includes("Hello Frank! You have 0 new messages."),
     );
   }, 0);
 };

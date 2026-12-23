@@ -1,13 +1,8 @@
-import { type Options as ExportsOpts, exports } from "resolve.exports";
-import { type Opts as ResolveOpts, sync as resolveSync } from "resolve";
-import { type ConstructorOptions, JSDOM } from "jsdom";
-import createContextRequire from "context-require";
+import path from "path";
 
-const exportsMainFile = `__package_exports__`;
-const resolveExportsOptions: ExportsOpts = {
-  browser: true,
-  conditions: ["default", "require", "browser"],
-};
+import createContextRequire from "context-require";
+import { type ConstructorOptions, JSDOM } from "jsdom";
+import { resolveSync } from "resolve-sync";
 
 export default function createBrowser({
   dir,
@@ -27,16 +22,8 @@ export default function createBrowser({
       ...domOptions,
     },
   );
-  const resolveExtensions = extensions
-    ? [
-        ...new Set([
-          ...Object.keys(require.extensions),
-          ...Object.keys(extensions),
-        ]),
-      ]
-    : Object.keys(require.extensions);
+  const exts = [".js", ".json", ".ts", ...Object.keys(extensions || {})];
   const window = context.window as unknown as Window & typeof globalThis;
-  (window as any).__coverage__ = (globalThis as any).__coverage__;
 
   return {
     ...context,
@@ -66,110 +53,15 @@ export default function createBrowser({
       dir,
       context,
       extensions,
-      resolve(basedir, req, { filename }) {
+      resolve(basedir, req) {
         return resolveSync(req, {
-          basedir,
-          filename,
-          pathFilter,
-          packageFilter,
-          extensions: resolveExtensions,
-        } as ResolveOpts);
+          from: path.join(basedir, "_"),
+          exts,
+          browser: true,
+          require: true,
+          fields: ["browser", "main"],
+        }) as string;
       },
     }),
   };
-  function pathFilter(
-    pkg: Record<string, unknown>,
-    _file: string,
-    relativePath: string,
-  ) {
-    let requestedFile = relativePath === exportsMainFile ? "." : relativePath;
-
-    if (pkg.exports) {
-      try {
-        return exports(pkg, requestedFile, resolveExportsOptions)?.[0];
-      } catch {
-        // ignore.
-        return;
-      }
-    } else if (pkg.browser) {
-      const pkgBrowser = pkg.browser as Record<string, string | false> | string;
-
-      if (typeof pkgBrowser === "string") {
-        switch (requestedFile) {
-          case ".":
-          case "./":
-            return pkgBrowser;
-          default:
-            return requestedFile;
-        }
-      }
-
-      let replacement = pkgBrowser[requestedFile];
-      if (replacement !== undefined) {
-        return replacement;
-      }
-
-      if (requestedFile === ".") {
-        // Check `.` and `./`
-        requestedFile = "./";
-        replacement = pkgBrowser[requestedFile];
-        if (replacement !== undefined) {
-          return replacement;
-        }
-      } else if (requestedFile[0] !== ".") {
-        requestedFile = `./${requestedFile}`;
-        replacement = pkgBrowser[requestedFile];
-        if (replacement !== undefined) {
-          return replacement;
-        }
-      }
-
-      const isFolder = requestedFile[requestedFile.length - 1] === "/";
-      if (isFolder) {
-        // If we're definitely matching a folder we'll try adding `index` to the
-        // end first.
-        requestedFile += "index";
-        replacement = pkgBrowser[requestedFile];
-        if (replacement !== undefined) {
-          return replacement;
-        }
-      }
-
-      for (const ext of resolveExtensions) {
-        replacement = pkgBrowser[requestedFile + ext];
-        if (replacement !== undefined) {
-          return replacement;
-        }
-      }
-
-      if (!isFolder) {
-        // If we're not matching a folder we'll try adding `/index` to the end.
-        requestedFile += "/index";
-        replacement = pkgBrowser[requestedFile];
-        if (replacement !== undefined) {
-          return replacement;
-        }
-
-        for (const ext of resolveExtensions) {
-          replacement = pkgBrowser[requestedFile + ext];
-          if (replacement !== undefined) {
-            return replacement;
-          }
-        }
-      }
-    }
-
-    return relativePath;
-  }
-}
-
-function packageFilter<
-  T extends { main?: unknown; exports?: unknown; browser?: unknown },
->(pkg: T) {
-  if (pkg.exports || pkg.browser) {
-    // defers to the "exports" field.
-    pkg.main = exportsMainFile;
-  }
-
-  return pkg;
 }

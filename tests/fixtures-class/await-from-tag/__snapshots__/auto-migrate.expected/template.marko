@@ -165,7 +165,7 @@ static function cbTick(cb, value) {
     </else>
   </@catch>
 </await>
-<!-- Ensure that the non deprecated version works.-->
+// Ensure that the non deprecated version works.
 <await(Promise.resolve("MODERN"))>
   <@then|value|>
     ${value}

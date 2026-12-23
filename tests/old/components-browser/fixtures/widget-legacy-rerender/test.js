@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var previousSibling = document.createElement("div");
@@ -11,12 +11,12 @@ module.exports = function (helpers) {
   var nextSibling = document.createElement("div");
   helpers.targetEl.appendChild(nextSibling);
 
-  expect(widget.el.previousElementSibling).to.equal(previousSibling);
-  expect(widget.el.nextElementSibling).to.equal(nextSibling);
+  assert.equal(widget.el.previousElementSibling, previousSibling);
+  assert.equal(widget.el.nextElementSibling, nextSibling);
 
   var parentNode = widget.el.parentNode;
 
-  expect(widget.el.innerHTML.trim()).to.equal("Foo");
+  assert.equal(widget.el.innerHTML.trim(), "Foo");
 
   // var oldEl = widget.el;
 
@@ -24,15 +24,14 @@ module.exports = function (helpers) {
     label: "Bar",
   });
 
-  expect(widget.el.innerHTML.trim()).to.equal("Bar");
+  assert.equal(widget.el.innerHTML.trim(), "Bar");
 
-  expect(widget.el.parentNode).to.equal(parentNode);
-  // expect(widget.el !== oldEl).to.equal(true);
+  assert.equal(widget.el.parentNode, parentNode);
 
-  expect(helpers.targetEl.children.length).to.equal(3);
-  expect(helpers.targetEl.children[0]).to.equal(previousSibling);
-  expect(helpers.targetEl.children[1]).to.equal(widget.el);
-  expect(helpers.targetEl.children[2]).to.equal(nextSibling);
+  assert.equal(helpers.targetEl.children.length, 3);
+  assert.equal(helpers.targetEl.children[0], previousSibling);
+  assert.equal(helpers.targetEl.children[1], widget.el);
+  assert.equal(helpers.targetEl.children[2], nextSibling);
 };
 
 module.exports.skip_hydrate = "a split widget cannot re-render when hydrated";

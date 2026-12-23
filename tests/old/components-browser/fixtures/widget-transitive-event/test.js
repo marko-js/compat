@@ -1,14 +1,14 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
-  expect(window.transitiveHandled).to.not.eql(true);
+  assert.notEqual(window.transitiveHandled, true);
 
   var el = widget.el;
   var button = el.querySelector("button");
 
   button.click();
 
-  expect(window.transitiveHandled).to.eql(true);
+  assert.equal(window.transitiveHandled, true);
 };

@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
@@ -6,7 +6,7 @@ module.exports = function (helpers) {
   var forElId = label.getAttribute("for");
   var inputEl = document.getElementById(forElId);
 
-  expect(forElId).to.exist;
-  expect(inputEl.value).to.equal("test");
-  expect(label.getAttribute("w-for")).to.equal(null);
+  assert.ok(forElId);
+  assert.equal(inputEl.value, "test");
+  assert.equal(label.getAttribute("w-for"), null);
 };

@@ -21,3 +21,4 @@ dist
 # Coverage
 coverage
 .nyc_output
+coverage-v8

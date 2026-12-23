@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -6,10 +6,10 @@ module.exports = function (helpers) {
     label: "Initial Label",
   });
 
-  expect(widget.el.className).to.contain("large");
+  assert.ok(widget.el.className.includes("large"));
 
   widget.setSize("small");
   widget.update();
 
-  expect(widget.el.className).to.contain("small");
+  assert.ok(widget.el.className.includes("small"));
 };

@@ -1,5 +1,8 @@
 import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate, diagnosticError } from "@marko/babel-utils";
+import {
+  diagnosticDeprecate,
+  diagnosticError,
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {

@@ -1,6 +1,12 @@
 import path from "path";
+
 import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate, diagnosticError } from "@marko/babel-utils";
+import {
+  diagnosticDeprecate,
+  diagnosticError,
+} from "@marko/compiler/babel-utils";
+
+import { addScript } from "../util/add-script";
 
 declare module "@marko/compiler" {
   interface MarkoMeta {
@@ -56,8 +62,6 @@ export default {
       const meta = file.metadata.marko;
       const { widgetBind } = meta;
       if (!widgetBind || typeof widgetBind === "object") return;
-      const { markoOpts } = file;
-      const isCJS = markoOpts.modules === "cjs";
       const registryPath = `marko/${
         file.markoOpts.optimize ? "dist" : "src"
       }/runtime/components/registry.js`;
@@ -68,20 +72,19 @@ export default {
       ) {
         meta.component = widgetBind;
       } else {
-        meta.deps.push({
-          type: "js",
-          virtualPath: `./${path.basename(
-            file.opts.filename as string,
-          )}.register.js`,
-          code:
-            widgetBind === true
-              ? isCJS
-                ? `require("${registryPath}").r("${meta.id}",()=>require("marko-widgets").defineWidget({}));`
-                : `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${meta.id}",()=>defineWidget({}));`
-              : isCJS
-                ? `require("${registryPath}").r("${meta.id}",()=>require("marko-widgets").defineWidget(require("${meta.widgetBind}")));`
-                : `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${meta.id}",()=>defineWidget(widget));import widget from "${meta.widgetBind}";`,
-        });
+        addScript(
+          file,
+          `./${path.basename(file.opts.filename as string)}.register.js`,
+          widgetBind === true
+            ? {
+                cjs: `require("${registryPath}").r("${meta.id}",()=>require("marko-widgets").defineWidget({}));`,
+                esm: `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${meta.id}",()=>defineWidget({}));`,
+              }
+            : {
+                cjs: `require("${registryPath}").r("${meta.id}",()=>require("marko-widgets").defineWidget(require("${widgetBind}")));`,
+                esm: `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${meta.id}",()=>defineWidget(widget));import widget from "${widgetBind}";`,
+              },
+        );
       }
     },
   },

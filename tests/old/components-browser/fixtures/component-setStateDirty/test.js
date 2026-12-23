@@ -1,19 +1,19 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var component = helpers.mount(require.resolve("./index"), {
     colors: ["red", "green", "blue"],
   });
 
-  expect(component.el.innerHTML).to.contain("red");
-  expect(component.el.innerHTML).to.contain("green");
-  expect(component.el.innerHTML).to.contain("blue");
+  assert.ok(component.el.innerHTML.includes("red"));
+  assert.ok(component.el.innerHTML.includes("green"));
+  assert.ok(component.el.innerHTML.includes("blue"));
 
   component.addColor("orange");
   component.update();
 
-  expect(component.el.innerHTML).to.contain("red");
-  expect(component.el.innerHTML).to.contain("green");
-  expect(component.el.innerHTML).to.contain("blue");
-  expect(component.el.innerHTML).to.contain("orange");
+  assert.ok(component.el.innerHTML.includes("red"));
+  assert.ok(component.el.innerHTML.includes("green"));
+  assert.ok(component.el.innerHTML.includes("blue"));
+  assert.ok(component.el.innerHTML.includes("orange"));
 };

@@ -1,11 +1,11 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
   var el = widget.el;
 
-  expect(widget.el.parentNode).to.equal(helpers.targetEl);
+  assert.equal(widget.el.parentNode, helpers.targetEl);
   widget.destroy();
-  expect(widget.el == null).to.equal(true);
-  expect(el.parentNode == null).to.equal(true);
+  assert.equal(widget.el == null, true);
+  assert.equal(el.parentNode == null, true);
 };

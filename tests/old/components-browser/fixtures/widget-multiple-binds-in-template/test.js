@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widgetsLookup = {};
@@ -9,10 +9,10 @@ module.exports = function (helpers) {
 
   var widget = helpers.mount(require.resolve("./index"), {});
 
-  expect(widgetsLookup["app-nested-widget-bind/foo"].length).to.equal(1);
-  expect(widgetsLookup["app-nested-widget-bind/bar"].length).to.equal(1);
+  assert.equal(widgetsLookup["app-nested-widget-bind/foo"].length, 1);
+  assert.equal(widgetsLookup["app-nested-widget-bind/bar"].length, 1);
 
-  expect(widgetsLookup["app-nested-widget-bind/foo"][0]).to.equal(widget);
+  assert.equal(widgetsLookup["app-nested-widget-bind/foo"][0], widget);
 
   delete window.addWidget;
 };

@@ -1,6 +1,8 @@
 import path from "path";
+
 import { types as t } from "@marko/compiler";
-import { getTagDef, getTaglibLookup } from "@marko/babel-utils";
+import { getTagDef, getTaglibLookup } from "@marko/compiler/babel-utils";
+
 import { importTemplateAtPath } from ".";
 
 export function getTagFile(tag: t.NodePath<t.MarkoTag>) {

@@ -77,11 +77,11 @@ import Thing from "./nested/thing.marko";
       },
       [1 + 1]: 2,
       set someSetter(value) {}
-    } someAsyncMethod=async function () {
+    } async someAsyncMethod() {
       return 1;
-    } someGeneratorMethod=function* () {
+    } someGeneratorMethod=(function* () {
       yield 1;
-    } ...obj anotherValue=1/>
+    }) ...obj anotherValue=1/>
   </div>
 </div>
 <div class="p">

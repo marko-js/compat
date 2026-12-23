@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers, done) {
   var widget = helpers.mount(require.resolve("./index"), {});
@@ -18,7 +18,7 @@ module.exports = function (helpers, done) {
   helpers.triggerClick(widget.el);
   helpers.triggerClick(widget.getEl("button"));
 
-  expect(helpers.logOutput).to.deep.equal(["$el:click", "$button:click"]);
+  assert.deepEqual(helpers.logOutput, ["$el:click", "$button:click"]);
 
   done();
 };

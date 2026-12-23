@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = async function (helpers) {
   var isHydrate = helpers.isHydrate;
@@ -6,14 +6,16 @@ module.exports = async function (helpers) {
 
   var preservedText = component.getEl("preserved");
   var unpreservedText = component.getEl("unpreserved");
-  var button = component.getComponent("counter").getEl("button");
+  var counter = component.getComponent("counter");
+  var button = counter.getEl("button");
 
-  expect(preservedText.textContent).to.equal(isHydrate ? "Server" : "Browser");
-  expect(unpreservedText.textContent).to.equal("Browser");
-  expect(button.textContent).to.equal(isHydrate ? "0" : "10");
+  assert.equal(preservedText.textContent, isHydrate ? "Server" : "Browser");
+  assert.equal(unpreservedText.textContent, "Browser");
+  assert.equal(button.textContent, isHydrate ? "0" : "10");
 
+  var updated = new Promise((resolve) => counter.once("update", resolve));
   button.click();
-  await new Promise((resolve) => setTimeout(resolve));
+  await updated;
 
-  expect(button.textContent).to.equal(isHydrate ? "1" : "11");
+  assert.equal(button.textContent, isHydrate ? "1" : "11");
 };

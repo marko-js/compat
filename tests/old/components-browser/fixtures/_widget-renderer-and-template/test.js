@@ -1,18 +1,18 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
     name: "Frank",
   });
   var targetEl = widget.el.parentNode;
-  expect(targetEl.innerHTML).to.contain("Frank");
+  assert.ok(targetEl.innerHTML.includes("Frank"));
   widget.setName("John");
-  expect(targetEl.innerHTML).to.contain("John");
-  expect(targetEl.innerHTML).to.not.contain("Frank");
+  assert.ok(targetEl.innerHTML.includes("John"));
+  assert.ok(!targetEl.innerHTML.includes("Frank"));
 
   widget.rerender({
     name: "Jane",
   });
 
-  expect(targetEl.innerHTML).to.contain("Jane");
+  assert.ok(targetEl.innerHTML.includes("Jane"));
 };

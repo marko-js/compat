@@ -1,3 +1,7 @@
+import {
+  isSourceBooleanAttribute,
+  renderCallToDynamicTag,
+} from "@marko/compat-utils";
 import { types as t } from "@marko/compiler";
 import {
   diagnosticError,
@@ -5,11 +9,7 @@ import {
   getStart,
   parseExpression,
   withLoc,
-} from "@marko/babel-utils";
-import {
-  isSourceBooleanAttribute,
-  renderCallToDynamicTag,
-} from "@marko/compat-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {

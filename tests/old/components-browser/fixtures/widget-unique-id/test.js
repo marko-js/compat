@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widgets = [];
@@ -17,6 +17,6 @@ module.exports = function (helpers) {
     ids[widget.id] = true;
   });
 
-  expect(widgets.length).to.equal(3);
-  expect(Object.keys(ids).length).to.equal(widgets.length);
+  assert.equal(widgets.length, 3);
+  assert.equal(Object.keys(ids).length, widgets.length);
 };

@@ -1,15 +1,15 @@
 // see https://github.com/marko-js/marko/issues/556
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers, done) {
   var component = helpers.mount(require.resolve("./index"), {});
 
-  expect(component.el.innerHTML).to.not.contain("FATAL ERROR");
+  assert.ok(!component.el.innerHTML.includes("FATAL ERROR"));
 
   helpers.triggerEvent(component.getEl(), "submit");
 
   setTimeout(function () {
-    expect(component.el.innerHTML).to.contain("FATAL ERROR");
+    assert.ok(component.el.innerHTML.includes("FATAL ERROR"));
     done();
   }, 100);
 };

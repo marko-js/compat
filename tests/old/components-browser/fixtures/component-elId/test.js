@@ -1,7 +1,7 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var component = helpers.mount(require.resolve("./index"), {});
   var root = component.getEl("root");
-  expect(root.dataset.id).to.include("-1");
+  assert.ok(root.dataset.id.includes("-1"));
 };

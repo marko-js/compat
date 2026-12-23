@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
@@ -6,9 +6,9 @@ module.exports = function (helpers) {
   var oldState = widget.state.toJSON();
   widget.setState("foo", "bar");
 
-  expect(widget.state.toJSON()).to.not.equal(oldState);
+  assert.notEqual(widget.state.toJSON(), oldState);
 
   oldState = widget.state.toJSON();
   widget.setState("hello", "world");
-  expect(widget.state.toJSON()).to.equal(oldState);
+  assert.equal(widget.state.toJSON(), oldState);
 };

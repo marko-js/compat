@@ -1,5 +1,5 @@
-import type { types as t } from "@marko/compiler";
-import { normalizeTemplateString } from "@marko/babel-utils";
+import type { Config, types as t } from "@marko/compiler";
+import { normalizeTemplateString } from "@marko/compiler/babel-utils";
 
 const mergeWriteCallsVisitor = {
   // Merges any two or more consecutive out.write calls.
@@ -39,7 +39,7 @@ export function optimizeHTMLWrites(program: t.NodePath<t.Program>) {
     },
   } = program;
 
-  if (markoOpts.optimize && markoOpts.output === "html") {
+  if (markoOpts.optimize && (markoOpts as Config).output === "html") {
     program.traverse(mergeWriteCallsVisitor);
   }
 }

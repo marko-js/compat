@@ -1,8 +1,10 @@
 import path from "path";
-import { importDefault, parseExpression } from "@marko/babel-utils";
-import { types as t } from "@marko/compiler";
-import { version } from "marko/package.json";
+
 import { getAttribute, hasAttribute } from "@marko/compat-utils";
+import { type Config, types as t } from "@marko/compiler";
+import { importDefault, parseExpression } from "@marko/compiler/babel-utils";
+import pkg from "marko/package.json" with { type: "json" };
+
 import { optimizeHTMLWrites } from "./optmize-html-writes";
 
 export default {
@@ -136,10 +138,11 @@ export default {
         isImplicit || isDynamic
           ? true
           : !/^\.(?:\/(?:index(?:\.js)?)?)?$/.test(widgetBind);
-      const { markoOpts } = file;
+      // An output's options, and those only the legacy compile API takes.
+      const markoOpts = file.markoOpts as Config;
       const isCJS = markoOpts.modules === "cjs";
       const templateFileName = file.opts.filename as string;
-      const includeMetaInSource = markoOpts.meta !== false;
+      const includeMetaInSource = !!markoOpts.meta;
       const isHTML = markoOpts.output === "html";
       const renderBlock = (file as any)
         ._renderBlock as t.NodePath<t.BlockStatement>;
@@ -165,7 +168,7 @@ export default {
       if (markoOpts.writeVersionComment) {
         program.addComment(
           "leading",
-          ` Compiled using marko@${version} - DO NOT EDIT`,
+          ` Compiled using marko@${pkg.version} - DO NOT EDIT`,
           true,
         );
       }

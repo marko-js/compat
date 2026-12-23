@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortImports": true,
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "__snapshots__",
+    "*expected*",
+    "CHANGELOG.md",
+    "pnpm-lock.yaml"
+  ]
+}

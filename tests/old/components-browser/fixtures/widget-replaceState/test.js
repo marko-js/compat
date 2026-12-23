@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var states = {
@@ -15,14 +15,14 @@ module.exports = function (helpers) {
 
   var widget = helpers.mount(require.resolve("./index"), states.original);
 
-  expect(widget.state.heading).to.equal(states.original.heading);
-  expect(widget.state.message).to.equal(states.original.message);
-  expect(widget.state.colors).to.deep.equal(states.original.colors);
+  assert.equal(widget.state.heading, states.original.heading);
+  assert.equal(widget.state.message, states.original.message);
+  assert.deepEqual(widget.state.colors, states.original.colors);
 
   widget.replaceState(states.new);
   widget.update();
 
-  expect(widget.state.heading).to.equal(states.new.heading);
-  expect(widget.state.message).to.equal(states.new.message); // undefined
-  expect(widget.state.colors).to.deep.equal(states.new.colors);
+  assert.equal(widget.state.heading, states.new.heading);
+  assert.equal(widget.state.message, states.new.message); // undefined
+  assert.deepEqual(widget.state.colors, states.new.colors);
 };

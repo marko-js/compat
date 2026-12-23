@@ -1,11 +1,10 @@
+const assert = require("assert/strict");
 const fs = require("fs");
 const path = require("path");
 const register = require("@marko/compiler/register");
-const autotest = require("mocha-autotest").default;
-const expect = require("chai").expect;
-const toDiffableHtml = require("diffable-html");
 const createBrowser = require("../../utils/create-browser").default;
 const tempFS = require("../../utils/temp-fs");
+const autotest = require("../utils/autotest");
 const domToString = require("../utils/vdom-to-html");
 const browser = createBrowser({
   dir: __dirname,
@@ -27,15 +26,11 @@ const browser = createBrowser({
 
 initBrowser(browser);
 describe("old render", () => {
-  autotest("fixtures", {
+  autotest(__dirname, {
     html: testRunner,
     vdom: testRunner,
     "html ≅ vdom": compareNormalized,
   });
-
-  // autotest("fixtures-async-deprecated", {
-  //   html: testRunner,
-  // });
 });
 
 function testRunner(fixture) {
@@ -47,7 +42,7 @@ function compareNormalized({ test, context }) {
     if (!context.html || !context.vdom) {
       this.skip();
     } else {
-      expect(context.html).to.equal(context.vdom);
+      assert.equal(context.html, context.vdom);
     }
   });
 }
@@ -77,10 +72,6 @@ async function runRenderTest(fixture) {
       await template.render(templateData);
     } catch (_e) {
       e = _e;
-      let errorFile = path.join(dir, "error.txt");
-      fs.writeFileSync(errorFile, e.stack.toString(), {
-        encoding: "utf8",
-      });
     }
 
     if (!e) {
@@ -119,7 +110,8 @@ async function runRenderTest(fixture) {
         );
     let asyncEventsVerifier = createAsyncVerifier(main, snapshot, out, isVDOM);
 
-    await template.render(templateData, out).end();
+    template.render(templateData, out).end();
+    await out;
 
     if (isVDOM) {
       let document = browser.window.document;
@@ -131,10 +123,7 @@ async function runRenderTest(fixture) {
         childrenOnly: true,
       });
 
-      snapshot(vdomString, {
-        name: "vdom",
-        ext: ".html",
-      });
+      snapshot(vdomString, "vdom-");
 
       fixture.context.vdom = normalizeHtml(actualNode);
     } else {
@@ -144,10 +133,7 @@ async function runRenderTest(fixture) {
         });
         main.checkHtml(html);
       } else {
-        snapshot(html, {
-          ext: ".html",
-          format: toDiffableHtml,
-        });
+        snapshot(html);
       }
 
       fixture.context.html = normalizeHtml(html);
@@ -158,16 +144,13 @@ async function runRenderTest(fixture) {
 }
 
 function normalizeHtml(htmlOrNode) {
-  let document = browser.window.document;
-
-  if (typeof htmlOrNode === "string") {
-    document.open();
-    document.write(htmlOrNode);
-    document.close();
-  } else {
-    document.documentElement.innerHTML = "";
-    document.body.appendChild(htmlOrNode);
-  }
+  // Not the page's own document, as opening that again would drop its listeners.
+  const isString = typeof htmlOrNode === "string";
+  const document = new browser.window.DOMParser().parseFromString(
+    isString ? htmlOrNode : "",
+    "text/html",
+  );
+  if (!isString) document.body.appendChild(htmlOrNode);
 
   const treeWalker = document.createTreeWalker(document.body);
   const nodesToRemove = [];
@@ -254,7 +237,7 @@ function createAsyncVerifier(main, snapshot, out, isVDOM) {
       // Make sure all of the await instances were correctly ended
       Object.keys(eventsByAwaitInstance).forEach(function (name) {
         var events = eventsByAwaitInstance[name];
-        expect(events).to.deep.equal([
+        assert.deepEqual(events, [
           "await:begin",
           "await:beforeRender",
           "await:finish",

@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   function renderWidget(rootTagName) {
@@ -11,6 +11,6 @@ module.exports = function (helpers) {
   var widgetDiv = renderWidget("div");
   var widgetSpan = renderWidget("span");
 
-  expect(widgetDiv.el.nodeName).to.equal("DIV");
-  expect(widgetSpan.el.nodeName).to.equal("SPAN");
+  assert.equal(widgetDiv.el.nodeName, "DIV");
+  assert.equal(widgetSpan.el.nodeName, "SPAN");
 };

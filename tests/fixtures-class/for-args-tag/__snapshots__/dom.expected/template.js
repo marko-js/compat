@@ -11,7 +11,7 @@ function evenItemsIterator(items, cb) {
   }
 }
 import _of_fallback from "marko/src/runtime/helpers/of-fallback.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/src/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};
@@ -397,41 +397,49 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   out.be("div", {
     "class": "statement-backwards-test"
   }, "26", _component, null, 1);
-  var i = 0;
-  while (colorsArray.length >= i) {
-    out.t(i, _component);
-    i++;
-  }
+  (() => {
+    var i = 0;
+    while (colorsArray.length >= i) {
+      out.t(i, _component);
+      i++;
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-iterate-backwards"
   }, "27", _component, null, 1);
-  var i = colorsArray.length;
-  while (i >= 0) {
-    out.t(i, _component);
-    i--;
-  }
+  (() => {
+    var i = colorsArray.length;
+    while (i >= 0) {
+      out.t(i, _component);
+      i--;
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-iterate-backwards-by-2"
   }, "28", _component, null, 1);
-  var i = listSize;
-  while (i > 0) {
-    out.t(i, _component);
-    i -= 2;
-  }
+  (() => {
+    var i = listSize;
+    while (i > 0) {
+      out.t(i, _component);
+      i -= 2;
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-multi-declaration"
   }, "29", _component, null, 1);
-  var i = 0,
-    x = 2;
-  while (i < listSize) {
-    out.t(i, _component);
-    out.t(" ", _component);
-    out.t(x, _component);
-    i++;
-  }
+  (() => {
+    var i = 0,
+      x = 2;
+    while (i < listSize) {
+      out.t(i, _component);
+      out.t(" ", _component);
+      out.t(x, _component);
+      i++;
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-init-expression"
@@ -448,21 +456,25 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   out.be("div", {
     "class": "statement-test-expression"
   }, "31", _component, null, 1);
-  var i = 0;
-  while (noop()) {
-    out.t(i, _component);
-    i++;
-  }
+  (() => {
+    var i = 0;
+    while (noop()) {
+      out.t(i, _component);
+      i++;
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-update-expression"
   }, "32", _component, null, 1);
-  var i = 0;
-  while (i < listSize) {
-    i++;
-    out.t(i, _component);
-    noop();
-  }
+  (() => {
+    var i = 0;
+    while (i < listSize) {
+      i++;
+      out.t(i, _component);
+      noop();
+    }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-update-only"

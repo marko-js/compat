@@ -1,21 +1,23 @@
-import fs from "fs";
-import path from "path";
 import assert from "assert/strict";
+import fs from "fs";
+import { createRequire } from "module";
+import path from "path";
 import type { Writable } from "stream";
-import glob from "fast-glob";
-import snap from "mocha-snap";
-import type { Diagnostic } from "@marko/babel-utils";
+
 import * as compiler from "@marko/compiler";
+import type { Diagnostic } from "@marko/compiler/babel-utils";
+import { Compiler } from "@marko/compiler/core";
 import register from "@marko/compiler/register";
 import {
   type BoundFunctions,
   type queries,
   within,
 } from "@testing-library/dom";
-import { writeTempFile } from "./utils/temp-fs";
+import type { default as Snap } from "mocha-snap";
+
 import createBrowser from "./utils/create-browser";
 import createTracker from "./utils/create-tracker";
-import initComponents from "./utils/init-components.marko";
+import { writeTempFile } from "./utils/temp-fs";
 
 export type FixtureConfig = {
   input?: Record<string, unknown>;
@@ -37,6 +39,8 @@ export type FixtureConfig = {
   hasRuntimeErrors?: boolean;
 };
 
+const require = createRequire(import.meta.url);
+const snap: typeof Snap = require("mocha-snap").default;
 const cache = new Map<unknown, unknown>();
 const baseConfig: compiler.Config = {
   cache,
@@ -69,9 +73,11 @@ const hydrateConfig: compiler.Config = {
 
 register(htmlConfig);
 
+const initComponents = require("./utils/init-components.marko").default;
+
 for (const api of ["class", "widget"]) {
   describe(api, () => {
-    const fixturesDir = path.join(__dirname, `fixtures-${api}`);
+    const fixturesDir = path.join(import.meta.dirname, `fixtures-${api}`);
     for (const entry of fs.readdirSync(fixturesDir)) {
       if (entry.endsWith(".skip")) continue;
 
@@ -194,20 +200,18 @@ for (const api of ["class", "widget"]) {
           async function snapCompiledTemplates(config: compiler.Config) {
             const errors: Error[] = [];
 
-            for (const file of await glob("**/*.marko", {
-              absolute: true,
+            for await (const relativeFile of fs.promises.glob("**/*.marko", {
               cwd: fixtureDir,
-              ignore: ["**/__snapshots__"],
+              exclude: ["**/__snapshots__"],
             })) {
+              const file = resolve(relativeFile);
               try {
                 await snapCompiledTemplate(
                   file,
-                  path
-                    .relative(fixtureDir, file)
-                    .replace(
-                      ".marko",
-                      config.output === "migrate" ? ".marko" : ".js",
-                    ),
+                  relativeFile.replace(
+                    ".marko",
+                    config.output === "migrate" ? ".marko" : ".js",
+                  ),
                   config,
                 );
               } catch (err) {
@@ -299,9 +303,10 @@ for (const api of ["class", "widget"]) {
               const { browser } = await renderHTML();
               const { window } = browser;
               const { document } = window;
+              // Runs the CommonJS entry as Node would, with its own exports.
               (
                 (0, window.eval)(
-                  `require=>{${
+                  `(exports,require)=>{${
                     (
                       await compiler.compileFile(
                         fixtureTemplateFile,
@@ -309,8 +314,8 @@ for (const api of ["class", "widget"]) {
                       )
                     ).code
                   }}`,
-                ) as (require: typeof browser.require) => void
-              )(browser.require);
+                ) as (exports: object, require: typeof browser.require) => void
+              )({}, browser.require);
 
               const screen = within(document.body);
               const tracker = createTracker(window, document.body);
@@ -425,6 +430,48 @@ for (const api of ["class", "widget"]) {
     }
   });
 }
+
+describe("widget scripts", () => {
+  it("can be read after a compile", () => {
+    for (const modules of ["cjs", "esm", undefined] as const) {
+      const { meta } = compiler.compileSync(
+        '<div w-bind="./widget"/>',
+        path.join(import.meta.dirname, "widget.marko"),
+        { ...baseConfig, cache: new Map(), output: "dom", modules },
+      );
+      const [dep] = meta.deps as { code: string }[];
+      assert.match(dep.code, modules === "cjs" ? /^require\(/ : /^import /);
+    }
+  });
+
+  // One compiler shares what it migrated between both formats.
+  const core = new Compiler({ root: cwd });
+  const filename = path.join(import.meta.dirname, "widget.marko");
+  for (const [name, source] of [
+    ["w-id without w-bind", '<div w-id="a"/>'],
+    ["w-bind", '<div w-bind="./widget"/>'],
+    ["widget-types", '<widget-types a="./widget"/>\n<div w-bind="a"/>'],
+  ]) {
+    it(`uses the output's module format for ${name}`, () => {
+      for (const modules of ["cjs", "esm", "cjs"] as const) {
+        for (const target of [
+          { output: "dom" },
+          { entry: "client" },
+        ] as const) {
+          const [file] = core.compileSync(filename, {
+            ...target,
+            modules,
+            source,
+          }).files;
+          assert.match(
+            file.code,
+            modules === "cjs" ? /^require\(/ : /^import \{defineWidget\} /,
+          );
+        }
+      }
+    });
+  }
+});
 
 function indent(data: unknown) {
   return String(data).replace(/^(?!\s*$)/gm, "  ");

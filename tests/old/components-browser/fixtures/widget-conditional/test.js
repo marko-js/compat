@@ -1,17 +1,17 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
     includeWidget: false,
   });
 
-  expect(widget == null).to.equal(true);
+  assert.equal(widget == null, true);
 
-  expect(helpers.targetEl.innerHTML).contain("[app-conditional-widget]");
+  assert.ok(helpers.targetEl.innerHTML.includes("[app-conditional-widget]"));
 
   widget = helpers.mount(require.resolve("./index"), {
     includeWidget: true,
   });
 
-  expect(widget != null).to.equal(true);
+  assert.equal(widget != null, true);
 };

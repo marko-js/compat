@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var targetEl = helpers.targetEl;
@@ -8,8 +8,8 @@ module.exports = function (helpers) {
     messageCount: 10,
   });
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Frank! You have 10 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Frank! You have 10 new messages."),
   );
 
   widget.setProps({
@@ -18,20 +18,20 @@ module.exports = function (helpers) {
   });
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello John! You have 20 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello John! You have 20 new messages."),
   );
 
   widget.setProps({
     name: "Jane",
     messageCount: 30,
   });
-  expect(targetEl.innerHTML).to.contain(
-    "Hello John! You have 20 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello John! You have 20 new messages."),
   );
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Jane! You have 30 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Jane! You have 30 new messages."),
   );
 };

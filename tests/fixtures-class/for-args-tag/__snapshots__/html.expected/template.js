@@ -12,7 +12,7 @@ function evenItemsIterator(items, cb) {
 }
 import { x as _marko_escapeXml } from "marko/src/runtime/html/helpers/escape-xml.js";
 import _of_fallback from "marko/src/runtime/helpers/of-fallback.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   const colorsArray = ["red", "green", "blue"];
@@ -360,35 +360,43 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   }
   out.w("</div>");
   out.w("<div class=statement-backwards-test>");
-  var i = 0;
-  while (colorsArray.length >= i) {
-    out.w(_marko_escapeXml(i));
-    i++;
-  }
+  (() => {
+    var i = 0;
+    while (colorsArray.length >= i) {
+      out.w(_marko_escapeXml(i));
+      i++;
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-iterate-backwards>");
-  var i = colorsArray.length;
-  while (i >= 0) {
-    out.w(_marko_escapeXml(i));
-    i--;
-  }
+  (() => {
+    var i = colorsArray.length;
+    while (i >= 0) {
+      out.w(_marko_escapeXml(i));
+      i--;
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-iterate-backwards-by-2>");
-  var i = listSize;
-  while (i > 0) {
-    out.w(_marko_escapeXml(i));
-    i -= 2;
-  }
+  (() => {
+    var i = listSize;
+    while (i > 0) {
+      out.w(_marko_escapeXml(i));
+      i -= 2;
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-multi-declaration>");
-  var i = 0,
-    x = 2;
-  while (i < listSize) {
-    out.w(_marko_escapeXml(i));
-    out.w(" ");
-    out.w(_marko_escapeXml(x));
-    i++;
-  }
+  (() => {
+    var i = 0,
+      x = 2;
+    while (i < listSize) {
+      out.w(_marko_escapeXml(i));
+      out.w(" ");
+      out.w(_marko_escapeXml(x));
+      i++;
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-init-expression>");
   {
@@ -401,19 +409,23 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   }
   out.w("</div>");
   out.w("<div class=statement-test-expression>");
-  var i = 0;
-  while (noop()) {
-    out.w(_marko_escapeXml(i));
-    i++;
-  }
+  (() => {
+    var i = 0;
+    while (noop()) {
+      out.w(_marko_escapeXml(i));
+      i++;
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-update-expression>");
-  var i = 0;
-  while (i < listSize) {
-    i++;
-    out.w(_marko_escapeXml(i));
-    noop();
-  }
+  (() => {
+    var i = 0;
+    while (i < listSize) {
+      i++;
+      out.w(_marko_escapeXml(i));
+      noop();
+    }
+  })();
   out.w("</div>");
   out.w("<div class=statement-update-only>");
   {
