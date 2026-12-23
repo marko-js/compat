@@ -1,5 +1,11 @@
 # @marko/compat-utils
 
+## 1.0.4
+
+### Patch Changes
+
+- [#36](https://github.com/marko-js/compat/pull/36) [`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Use `@marko/compiler/babel-utils` instead of the deprecated `@marko/babel-utils` package, which fails to load with newer versions of `@marko/compiler` (`Cannot find module 'lasso-package-root'`). The `@marko/compiler` peer dependency is now `^5.39.10`.
+
 ## 1.0.3
 
 ### Patch Changes

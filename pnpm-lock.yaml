@@ -267,7 +267,7 @@ importers:
   packages/compat-v4:
     dependencies:
       '@marko/compat-utils':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../compat-utils
       '@marko/compiler':
         specifier: ^5.39.10
@@ -279,10 +279,10 @@ importers:
   packages/marko-widgets:
     dependencies:
       '@marko/compat-utils':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../compat-utils
       '@marko/compat-v4':
-        specifier: ^1.0.13
+        specifier: ^1.0.14
         version: link:../compat-v4
       '@marko/compiler':
         specifier: ^5.39.10

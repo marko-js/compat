@@ -1,5 +1,20 @@
 # marko-widgets
 
+## 8.0.20
+
+### Patch Changes
+
+- [#36](https://github.com/marko-js/compat/pull/36) [`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Leave a widget template's metadata out unless the `meta` option asks for it. Compiled through `@marko/compiler/core`, which leaves that option unset, every widget template carried a metadata block that reads `__filename`.
+
+- [#36](https://github.com/marko-js/compat/pull/36) [`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Fix loading the ES module build in Node, which failed with `ERR_IMPORT_ATTRIBUTE_MISSING`.
+
+- [#36](https://github.com/marko-js/compat/pull/36) [`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Use `@marko/compiler/babel-utils` instead of the deprecated `@marko/babel-utils` package, which fails to load with newer versions of `@marko/compiler` (`Cannot find module 'lasso-package-root'`). The `@marko/compiler` peer dependency is now `^5.39.10`.
+
+- [#36](https://github.com/marko-js/compat/pull/36) [`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Register widgets with a CommonJS script when a CommonJS output asks for one through `@marko/compiler/core`. That compiler sets the module format after templates are migrated, so the script was always an ES module, and Lasso pages and Jest tests with a `w-bind` template failed to parse.
+- Updated dependencies [[`bae2fbb`](https://github.com/marko-js/compat/commit/bae2fbbf89ee2bd6f692c87beba2deffbfb005e2)]:
+  - @marko/compat-utils@1.0.4
+  - @marko/compat-v4@1.0.14
+
 ## 8.0.19
 
 ### Patch Changes
