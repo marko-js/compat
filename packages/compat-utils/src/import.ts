@@ -1,5 +1,5 @@
 import { types as t } from "@marko/compiler";
-import { resolveRelativePath } from "@marko/babel-utils";
+import { resolveRelativePath } from "@marko/compiler/babel-utils";
 
 export function importCustomTag(
   tag: t.NodePath<t.MarkoTag & { name: t.StringLiteral }>,

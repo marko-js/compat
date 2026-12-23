@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
@@ -8,7 +8,7 @@ module.exports = function (helpers) {
   var oldButton1El = oldButton1Widget.el;
   var oldButton2El = widget.getEl("button2");
 
-  expect(widget.getWidget("button1").el.innerHTML).to.equal("normal");
+  assert.equal(widget.getWidget("button1").el.innerHTML, "normal");
 
   var self = widget;
 
@@ -19,17 +19,17 @@ module.exports = function (helpers) {
   var newButton2El = widget.getEl("button2");
 
   // // Both button widgets should be reused
-  expect(widget.getWidget("button1")).to.equal(oldButton1Widget);
-  expect(widget.getWidget("button2")).to.equal(oldButton2Widget);
+  assert.equal(widget.getWidget("button1"), oldButton1Widget);
+  assert.equal(widget.getWidget("button2"), oldButton2Widget);
 
-  expect(widget.getWidget("button1").el.innerHTML).to.equal("small");
+  assert.equal(widget.getWidget("button1").el.innerHTML, "small");
 
   // // State changed for button1 so it should have a new el
   // // since it re-renders to update its view
   // console.log('newButton1El: ', newButton1El);
-  expect(newButton1El === oldButton1El).to.equal(true);
+  assert.equal(newButton1El === oldButton1El, true);
 
   //
   // // State didn't change for button2 so it should be the same el
-  expect(newButton2El).to.equal(oldButton2El);
+  assert.equal(newButton2El, oldButton2El);
 };

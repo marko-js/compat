@@ -11,7 +11,7 @@ function evenItemsIterator(items, cb) {
   }
 }
 import _of_fallback from "marko/src/runtime/helpers/of-fallback.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/vdom/index.js";
 import { r as _marko_registerComponent } from "marko/src/runtime/components/registry.js";
 _marko_registerComponent(_marko_componentType, () => _marko_template);
 const _marko_component = {};
@@ -435,7 +435,7 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   out.be("div", {
     "class": "statement-backwards-test"
   }, "42", _component, null, 1);
-  {
+  (() => {
     var i = 0;
     let _keyValue3 = 0;
     while (colorsArray.length >= i) {
@@ -445,12 +445,12 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       i++;
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-iterate-backwards"
   }, "44", _component, null, 1);
-  {
+  (() => {
     var i = colorsArray.length;
     let _keyValue4 = 0;
     while (i >= 0) {
@@ -460,12 +460,12 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       i--;
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-iterate-backwards-by-2"
   }, "46", _component, null, 1);
-  {
+  (() => {
     var i = listSize;
     let _keyValue5 = 0;
     while (i > 0) {
@@ -475,12 +475,12 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       i -= 2;
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-multi-declaration"
   }, "48", _component, null, 1);
-  {
+  (() => {
     var i = 0,
       x = 2;
     let _keyValue6 = 0;
@@ -493,7 +493,7 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       i++;
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-init-expression"
@@ -514,7 +514,7 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
   out.be("div", {
     "class": "statement-test-expression"
   }, "52", _component, null, 1);
-  {
+  (() => {
     var i = 0;
     let _keyValue8 = 0;
     while (noop()) {
@@ -524,12 +524,12 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       i++;
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-update-expression"
   }, "54", _component, null, 1);
-  {
+  (() => {
     var i = 0;
     let _keyValue9 = 0;
     while (i < listSize) {
@@ -540,7 +540,7 @@ _marko_template._ = _marko_renderer(function (input, out, _componentDef, _compon
       out.ee();
       noop();
     }
-  }
+  })();
   out.ee();
   out.be("div", {
     "class": "statement-update-only"

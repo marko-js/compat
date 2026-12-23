@@ -16,7 +16,7 @@ function rmFiles() {
   for (const virtualFile of tempFiles) {
     try {
       fs.unlinkSync(virtualFile);
-    } catch (_err) {
+    } catch {
       // Ignore
     }
   }

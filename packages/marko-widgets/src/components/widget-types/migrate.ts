@@ -1,10 +1,13 @@
 import path from "path";
-import { types as t } from "@marko/compiler";
+
+import { type Config, types as t } from "@marko/compiler";
 import {
   diagnosticDeprecate,
   diagnosticError,
   getTemplateId,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
+
+import { addScript } from "../../util/add-script";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {
@@ -19,9 +22,8 @@ export default {
     }
 
     const { file } = tag.hub;
-    const { markoOpts } = file;
+    const markoOpts = file.markoOpts as Config;
     const meta = file.metadata.marko;
-    const isCJS = markoOpts.modules === "cjs";
     const widgetTypes: Record<string, string> = (meta.widgetBind = {});
     const templateFileName = file.opts.filename as string;
     const registryPath = `marko/${
@@ -47,23 +49,24 @@ export default {
       const { name } = node;
       const request = node.value.value;
       const id = (widgetTypes[name] = getTemplateId(
-        file.markoOpts.optimize,
+        markoOpts,
         path.resolve(
           templateFileName,
           "..",
           request.replace(/^\.\/?$/, "./index"),
         ),
       ));
-      meta.deps.push({
-        type: "js",
-        virtualPath: `./${path.basename(templateFileName)}.${name.replace(
+      addScript(
+        file,
+        `./${path.basename(templateFileName)}.${name.replace(
           /[/\\:]/g,
           "_",
         )}.register.js`,
-        code: isCJS
-          ? `require("${registryPath}").r("${id}",()=>require("marko-widgets").defineWidget(require("${request}")));`
-          : `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${id}",()=>defineWidget(widget));import widget from "${request}";`,
-      });
+        {
+          cjs: `require("${registryPath}").r("${id}",()=>require("marko-widgets").defineWidget(require("${request}")));`,
+          esm: `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${id}",()=>defineWidget(widget));import widget from "${request}";`,
+        },
+      );
     }
 
     diagnosticDeprecate(tag, {

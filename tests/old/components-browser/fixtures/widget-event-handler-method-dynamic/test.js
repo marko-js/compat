@@ -1,15 +1,15 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
-  expect(widget.fooClicked).to.equal(false);
-  expect(widget.barClicked).to.equal(false);
+  assert.equal(widget.fooClicked, false);
+  assert.equal(widget.barClicked, false);
 
   helpers.triggerClick(widget.getEl("foo"));
-  expect(widget.fooClicked).to.equal(true);
-  expect(widget.barClicked).to.equal(false);
+  assert.equal(widget.fooClicked, true);
+  assert.equal(widget.barClicked, false);
 
   helpers.triggerClick(widget.getEl("bar"));
-  expect(widget.fooClicked).to.equal(true);
-  expect(widget.barClicked).to.equal(true);
+  assert.equal(widget.fooClicked, true);
+  assert.equal(widget.barClicked, true);
 };

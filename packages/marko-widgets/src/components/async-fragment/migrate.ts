@@ -5,7 +5,7 @@ import {
   getEnd,
   getStart,
   withLoc,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {
@@ -81,13 +81,11 @@ export default {
           attr.remove();
         }
 
-        if (
-          !(
-            varExpression &&
-            t.isStringLiteral(varExpression) &&
-            t.isValidIdentifier(varExpression.value)
-          )
-        ) {
+        if (!(
+          varExpression &&
+          t.isStringLiteral(varExpression) &&
+          t.isValidIdentifier(varExpression.value)
+        )) {
           diagnosticError(tag, {
             label:
               'Invalid <async-fragment> tag. "var" must be a string literal that is a valid javascript identifier. Example; <async-fragment data-provider=data.userInfo var="userInfo" />',

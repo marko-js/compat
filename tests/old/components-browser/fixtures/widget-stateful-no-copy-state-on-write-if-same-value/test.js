@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -8,6 +8,6 @@ module.exports = function (helpers) {
 
   var oldState = widget.state;
   widget.setState("size", "large");
-  expect(widget.state).to.equal(oldState);
+  assert.equal(widget.state, oldState);
   widget.update();
 };

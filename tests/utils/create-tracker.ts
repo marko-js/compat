@@ -1,16 +1,16 @@
 import format, { plugins } from "pretty-format";
 
 const { DOMElement, DOMCollection } = plugins;
-const enum NodeType {
-  ELEMENT_NODE = 1,
-  TEXT_NODE = 3,
-  COMMENT_NODE = 8,
-  DOCUMENT_NODE = 9,
-}
-const enum NodeFilter {
-  SHOW_ELEMENT = 1,
-  SHOW_COMMENT = 128,
-}
+const NodeType = {
+  ELEMENT_NODE: 1,
+  TEXT_NODE: 3,
+  COMMENT_NODE: 8,
+  DOCUMENT_NODE: 9,
+} as const;
+const NodeFilter = {
+  SHOW_ELEMENT: 1,
+  SHOW_COMMENT: 128,
+} as const;
 
 export default function createTracker(
   window: Window & typeof globalThis,
@@ -124,7 +124,7 @@ function cloneAndNormalize(container: ParentNode) {
         node.id = `GENERATED-${idIndex}`;
       }
 
-      for (let i = attributes.length; i--; ) {
+      for (let i = attributes.length; i--;) {
         const attr = attributes[i];
 
         if (/^data-(w-|widget$|marko(-|$))/.test(attr.name)) {
@@ -145,7 +145,7 @@ function cloneAndNormalize(container: ParentNode) {
       nextNode = elementWalker.nextNode();
       const { attributes } = node;
 
-      for (let i = attributes.length; i--; ) {
+      for (let i = attributes.length; i--;) {
         const attr = attributes[i];
         const { value } = attr;
         const updated = value

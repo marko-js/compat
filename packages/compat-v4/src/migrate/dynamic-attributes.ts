@@ -1,5 +1,9 @@
 import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate, parseExpression } from "@marko/babel-utils";
+import {
+  diagnosticDeprecate,
+  parseExpression,
+} from "@marko/compiler/babel-utils";
+
 import { migrateNonStandardTemplateLiterals } from "./non-standard-template-literals";
 
 export default {

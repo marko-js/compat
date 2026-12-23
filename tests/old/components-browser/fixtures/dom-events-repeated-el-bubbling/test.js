@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -8,11 +8,11 @@ module.exports = function (helpers) {
   var liEls = widget.el.querySelectorAll("li");
 
   helpers.triggerMouseEvent(liEls[0], "click");
-  expect(widget.color).to.equal("red");
+  assert.equal(widget.color, "red");
 
   helpers.triggerMouseEvent(liEls[1], "click");
-  expect(widget.color).to.equal("green");
+  assert.equal(widget.color, "green");
 
   helpers.triggerMouseEvent(liEls[2], "click");
-  expect(widget.color).to.equal("blue");
+  assert.equal(widget.color, "blue");
 };

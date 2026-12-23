@@ -1,14 +1,14 @@
-import { types as t } from "@marko/compiler";
-import {
-  diagnosticDeprecate,
-  diagnosticError,
-  registerMacro,
-} from "@marko/babel-utils";
 import {
   getAllNodes,
   getAllTags,
   isSourceBooleanAttribute,
 } from "@marko/compat-utils";
+import { types as t } from "@marko/compiler";
+import {
+  diagnosticDeprecate,
+  diagnosticError,
+  registerMacro,
+} from "@marko/compiler/babel-utils";
 
 export default {
   enter(tag: t.NodePath<t.MarkoTag>) {

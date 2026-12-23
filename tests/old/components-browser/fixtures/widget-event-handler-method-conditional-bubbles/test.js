@@ -1,17 +1,17 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
   helpers.triggerClick(widget.getEl("inputWithoutHandler"));
-  expect(widget.clicked).to.equal(false);
+  assert.equal(widget.clicked, false);
 
   helpers.triggerClick(widget.getEl("inputWithHandler"));
-  expect(widget.clicked).to.equal(true);
+  assert.equal(widget.clicked, true);
 
   // Reset widget.clicked
   widget.clicked = false;
 
   helpers.triggerClick(widget.getEl("inputWithLiteralHandler"));
-  expect(widget.clicked).to.equal(true);
+  assert.equal(widget.clicked, true);
 };

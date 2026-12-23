@@ -1,6 +1,6 @@
-import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate } from "@marko/babel-utils";
 import { isSourceBooleanAttribute } from "@marko/compat-utils";
+import { types as t } from "@marko/compiler";
+import { diagnosticDeprecate } from "@marko/compiler/babel-utils";
 
 export default {
   MarkoAttribute(attr) {
@@ -23,13 +23,11 @@ export default {
             t.identifier("renderBody"),
           );
           needsGuard = true;
-        } else if (
-          !(
-            bodyValue.type === "MemberExpression" &&
-            bodyValue.property.type === "Identifier" &&
-            bodyValue.property.name === "renderBody"
-          )
-        ) {
+        } else if (!(
+          bodyValue.type === "MemberExpression" &&
+          bodyValue.property.type === "Identifier" &&
+          bodyValue.property.name === "renderBody"
+        )) {
           needsGuard = true;
         }
 

@@ -5,7 +5,7 @@ import {
   getEnd,
   getStart,
   parseStatements,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   MarkoTag(tag) {

@@ -3,11 +3,18 @@
   "version": "1.0.3",
   "homepage": "https://github.com/marko-js/compat/blob/main/README.md",
   "bugs": "https://github.com/marko-js/compat/issues/new?template=Bug_report.md",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/marko-js/compat"
   },
-  "license": "MIT",
+  "files": [
+    "dist",
+    "marko.json",
+    "!**/*.tsbuildinfo"
+  ],
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
   "exports": {
     "./package.json": "./package.json",
     "./*.d.ts": "./*.d.ts",
@@ -16,21 +23,11 @@
       "default": "./dist/index.js"
     }
   },
-  "main": "dist/index.js",
-  "module": "dist/index.mjs",
-  "files": [
-    "dist",
-    "marko.json",
-    "!**/*.tsbuildinfo"
-  ],
-  "dependencies": {
-    "@marko/babel-utils": "^6.5.6"
-  },
-  "peerDependencies": {
-    "@marko/compiler": "^5",
-    "marko": "^5"
-  },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependencies": {
+    "@marko/compiler": "^5.39.10",
+    "marko": "^5"
   }
 }

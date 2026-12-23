@@ -1,9 +1,9 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
   var el = widget.getEl("transitive");
 
-  expect(el.tagName).to.eql("BUTTON");
+  assert.equal(el.tagName, "BUTTON");
 };

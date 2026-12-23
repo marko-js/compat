@@ -11,7 +11,7 @@ const Component3 = "test";
 const Component3Template = "test";
 import _marko_tag from "marko/src/runtime/helpers/render-tag.js";
 import { x as _marko_escapeXml } from "marko/src/runtime/html/helpers/escape-xml.js";
-import _marko_renderer from "marko/src/runtime/components/renderer.js";
+import { f as _marko_renderer } from "marko/src/runtime/html/index.js";
 const _marko_component = {};
 _marko_template._ = _marko_renderer(function (input, out, _componentDef, _component, state, $global) {
   out.w("<div id=no-body>");

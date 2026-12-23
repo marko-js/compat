@@ -1,6 +1,9 @@
-import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate, isAttributeTag } from "@marko/babel-utils";
 import { willMigrateAllAttrs } from "@marko/compat-utils";
+import { types as t } from "@marko/compiler";
+import {
+  diagnosticDeprecate,
+  isAttributeTag,
+} from "@marko/compiler/babel-utils";
 
 export default {
   MarkoAttribute(attr) {

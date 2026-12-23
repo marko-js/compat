@@ -1,15 +1,15 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers, done) {
   var widget = helpers.mount(require.resolve("./index"), {});
 
-  expect(widget.$().attr("class")).to.equal("app-jquery-proxy");
-  expect(widget.$("#foo").html()).to.equal("foo");
-  expect(widget.$("#fooText").html()).to.equal("fooText");
-  expect(widget.$("#foo-text").html()).to.equal("foo-text");
-  expect(widget.$("#ul li").length).to.equal(3);
-  expect(widget.$("button").html()).to.equal("Test Button");
-  expect(widget.$("li", "ul").length).to.equal(3);
+  assert.equal(widget.$().attr("class"), "app-jquery-proxy");
+  assert.equal(widget.$("#foo").html(), "foo");
+  assert.equal(widget.$("#fooText").html(), "fooText");
+  assert.equal(widget.$("#foo-text").html(), "foo-text");
+  assert.equal(widget.$("#ul li").length, 3);
+  assert.equal(widget.$("button").html(), "Test Button");
+  assert.equal(widget.$("li", "ul").length, 3);
 
   widget.$(function () {
     done();

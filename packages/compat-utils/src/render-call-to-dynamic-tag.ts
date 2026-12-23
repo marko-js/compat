@@ -1,4 +1,5 @@
 import { types as t } from "@marko/compiler";
+
 import { isIdentifierOrStringNamed } from "./identifier-or-string";
 
 export function renderCallToDynamicTag(
@@ -39,12 +40,10 @@ export function renderCallToDynamicTag(
     // 3. input.barRenderer({}, out) --> <${{ render:input.barRenderer }}({})/>
 
     const [arg] = args;
-    if (
-      !(
-        t.isNullLiteral(arg) ||
-        (t.isObjectExpression(arg) && arg.properties.length === 0)
-      )
-    ) {
+    if (!(
+      t.isNullLiteral(arg) ||
+      (t.isObjectExpression(arg) && arg.properties.length === 0)
+    )) {
       tagArgs = [arg] as t.MarkoTag["arguments"];
     }
 

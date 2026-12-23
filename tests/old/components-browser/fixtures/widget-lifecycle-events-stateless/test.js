@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -8,35 +8,29 @@ module.exports = function (helpers) {
 
   var targetEl = helpers.targetEl;
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Frank! You have 10 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Frank! You have 10 new messages."),
   );
 
-  expect(widget.lifecycleEvents).to.deep.equal([
-    "init",
-    "onRender:firstRender",
-  ]);
+  assert.deepEqual(widget.lifecycleEvents, ["init", "onRender:firstRender"]);
 
   widget.setProps({
     name: "Jane",
     messageCount: 30,
   });
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Frank! You have 10 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Frank! You have 10 new messages."),
   );
 
-  expect(widget.lifecycleEvents).to.deep.equal([
-    "init",
-    "onRender:firstRender",
-  ]);
+  assert.deepEqual(widget.lifecycleEvents, ["init", "onRender:firstRender"]);
 
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Jane! You have 30 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Jane! You have 30 new messages."),
   );
 
-  expect(widget.lifecycleEvents).to.deep.equal([
+  assert.deepEqual(widget.lifecycleEvents, [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -46,7 +40,7 @@ module.exports = function (helpers) {
 
   widget.destroy();
 
-  expect(widget.lifecycleEvents).to.deep.equal([
+  assert.deepEqual(widget.lifecycleEvents, [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",

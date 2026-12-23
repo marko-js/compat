@@ -1,8 +1,8 @@
-import { types as t } from "@marko/compiler";
+import { type Config, types as t } from "@marko/compiler";
 export default {
   Program: {
     exit(program) {
-      if (program.hub.file.markoOpts.modules === "cjs") {
+      if ((program.hub.file.markoOpts as Config).modules === "cjs") {
         program.pushContainer(
           "body",
           t.expressionStatement(

@@ -1,4 +1,1 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
-npm exec -- lint-staged && npm run build:types
+pnpm exec lint-staged && pnpm run build:types

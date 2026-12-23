@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -8,22 +8,22 @@ module.exports = function (helpers) {
 
   var targetEl = widget.el;
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello Frank! You have 30 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello Frank! You have 30 new messages."),
   );
-  expect(targetEl.innerHTML).to.contain("foo: bar");
-  expect(targetEl.innerHTML).to.contain("hello: world");
-  expect(widget.state.name).to.equal("Frank");
-  expect(widget.state.count).to.equal(30);
+  assert.ok(targetEl.innerHTML.includes("foo: bar"));
+  assert.ok(targetEl.innerHTML.includes("hello: world"));
+  assert.equal(widget.state.name, "Frank");
+  assert.equal(widget.state.count, 30);
 
   widget.setState("name", "John");
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain(
-    "Hello John! You have 30 new messages.",
+  assert.ok(
+    targetEl.innerHTML.includes("Hello John! You have 30 new messages."),
   );
-  expect(targetEl.innerHTML).to.contain("foo: bar");
-  expect(targetEl.innerHTML).to.contain("hello: world");
-  expect(widget.state.name).to.equal("John");
-  expect(widget.state.count).to.equal(30);
+  assert.ok(targetEl.innerHTML.includes("foo: bar"));
+  assert.ok(targetEl.innerHTML.includes("hello: world"));
+  assert.equal(widget.state.name, "John");
+  assert.equal(widget.state.count, 30);
 };

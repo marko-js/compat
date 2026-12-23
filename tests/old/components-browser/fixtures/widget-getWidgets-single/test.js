@@ -1,7 +1,7 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
-  expect(widget.getWidgets("bar").length).to.equal(1);
-  expect(widget.getWidgets("bar")[0].name).to.equal("app-foo");
+  assert.equal(widget.getWidgets("bar").length, 1);
+  assert.equal(widget.getWidgets("bar")[0].name, "app-foo");
 };

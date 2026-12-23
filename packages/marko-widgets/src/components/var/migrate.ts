@@ -1,6 +1,9 @@
-import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate, diagnosticError } from "@marko/babel-utils";
 import { isSourceBooleanAttribute } from "@marko/compat-utils";
+import { types as t } from "@marko/compiler";
+import {
+  diagnosticDeprecate,
+  diagnosticError,
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {

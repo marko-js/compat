@@ -4,7 +4,7 @@ import {
   findParentTag,
   getEnd,
   withLoc,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   MarkoTag(tag) {
@@ -15,7 +15,7 @@ export default {
       const attrTagName = match.pop()!;
       let curTag: t.NodePath<t.MarkoTag> | undefined = tag;
 
-      for (let i = match.length; --i > 0; ) {
+      for (let i = match.length; --i > 0;) {
         if (
           !(curTag = findParentTag(curTag!)) ||
           curTag.node.name.type !== "StringLiteral" ||

@@ -1,3 +1,4 @@
+import { getTagFile, importCustomTag } from "@marko/compat-utils";
 import { types as t } from "@marko/compiler";
 import {
   diagnosticDeprecate,
@@ -6,8 +7,7 @@ import {
   isDynamicTag,
   isMacroTag,
   isNativeTag,
-} from "@marko/babel-utils";
-import { getTagFile, importCustomTag } from "@marko/compat-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   MarkoAttribute(attr) {

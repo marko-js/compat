@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var component = helpers.mount(require.resolve("./template.marko"), {
@@ -6,10 +6,10 @@ module.exports = function (helpers) {
   });
   var widget = component.getComponent("legacy-widget");
 
-  expect(widget.el.innerHTML).to.contain("Hello Frank!");
+  assert.ok(widget.el.innerHTML.includes("Hello Frank!"));
 
   widget.setName("Jane");
   widget.update();
 
-  expect(widget.el.innerHTML).to.contain("Hello Jane!");
+  assert.ok(widget.el.innerHTML.includes("Hello Jane!"));
 };

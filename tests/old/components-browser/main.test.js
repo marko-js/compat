@@ -1,11 +1,11 @@
 "use strict";
 
 var path = require("path");
-var autotest = require("mocha-autotest").default;
 var compiler = require("@marko/compiler");
 var register = require("@marko/compiler/register");
 var tempFS = require("../../utils/temp-fs");
 var createBrowser = require("../../utils/create-browser").default;
+var autotest = require("../utils/autotest");
 var browserHelpersPath = require.resolve("../utils/browser-helpers");
 var ssrTemplate = require("./template.marko");
 
@@ -40,7 +40,7 @@ initBrowser(browser);
 var BrowserHelpers = browser.require(browserHelpersPath);
 
 describe("old components-browser", () => {
-  autotest("fixtures", {
+  autotest(__dirname, {
     client: runClientTest,
     hydrate: runHydrateTest,
   });
@@ -49,7 +49,7 @@ describe("old components-browser", () => {
 function runClientTest(fixture) {
   let test = fixture.test;
   let resolve = fixture.resolve;
-  let context = fixture.context || (fixture.context = {});
+  let context = fixture.context;
   test((done) => {
     let helpers = new BrowserHelpers();
     let testFile = resolve("test.js");
@@ -111,7 +111,8 @@ function runHydrateTest(fixture) {
           virtualSource += `import "${def.template}";\n`;
         }
 
-        var hydrateCode = `require=>{${
+        // Runs the CommonJS entry as Node would, with its own exports.
+        var hydrateCode = `(exports,require)=>{${
           compiler.compileSync(
             virtualSource,
             resolve("_hydrate_.marko"),
@@ -121,7 +122,7 @@ function runHydrateTest(fixture) {
 
         initBrowser(browser);
 
-        (0, browser.window.eval)(hydrateCode)(browser.require);
+        (0, browser.window.eval)(hydrateCode)({}, browser.require);
         var testFile = resolve("test.js");
         var testFunc = browser.require(testFile);
         var BrowserHelpers = browser.require(browserHelpersPath);

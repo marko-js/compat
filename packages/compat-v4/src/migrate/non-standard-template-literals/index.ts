@@ -1,5 +1,6 @@
 import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate } from "@marko/babel-utils";
+import { diagnosticDeprecate } from "@marko/compiler/babel-utils";
+
 import { parseNonStandardTemplateLiteral } from "./parse";
 
 const nullishHelpers = new WeakMap<t.Hub, t.Identifier>();
@@ -99,7 +100,7 @@ function parseAllNonStandardTemplateLiterals(
 ) {
   const templateLiteral = parseNonStandardTemplateLiteral(file, node);
   if (templateLiteral) {
-    for (let i = templateLiteral.expressions.length; i--; ) {
+    for (let i = templateLiteral.expressions.length; i--;) {
       traverseWithParent(
         file,
         templateLiteral.expressions[i],

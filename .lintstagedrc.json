@@ -1,8 +1,8 @@
 {
-  "*.ts": ["eslint --fix", "prettier --write"],
-  "*{.js,.json,.md,.yml,rc}": ["prettier --write"],
-  "./{,packages/*/}package.json": [
-    "prettier --write",
-    "sort-package-json --quiet"
-  ]
+  "$schema": "https://json.schemastore.org/lintstagedrc.schema.json",
+  "*.{ts,js,mjs}": [
+    "oxlint --fix --no-error-on-unmatched-pattern",
+    "oxfmt --no-error-on-unmatched-pattern"
+  ],
+  "*.{json,md,yml}": ["oxfmt --no-error-on-unmatched-pattern"]
 }

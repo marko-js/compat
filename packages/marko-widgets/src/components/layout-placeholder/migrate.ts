@@ -1,11 +1,11 @@
+import { getAttributeValue } from "@marko/compat-utils";
 import { types as t } from "@marko/compiler";
 import {
   diagnosticDeprecate,
   diagnosticError,
   getStart,
   withLoc,
-} from "@marko/babel-utils";
-import { getAttributeValue } from "@marko/compat-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {

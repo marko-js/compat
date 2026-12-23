@@ -9,7 +9,8 @@ import {
   parseParams,
   parseStatements,
   withLoc,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
+
 import { ForType, parseFor } from "./parse-for";
 
 export default {
@@ -465,19 +466,17 @@ export default {
                 attrs.push(t.markoAttribute("step", forRange.step));
               }
 
-              (t.markoAttribute("from", forRange.from),
-                t.markoAttribute("to", forRange.to),
-                tag.replaceWith(
-                  t.markoTag(
-                    t.stringLiteral("for"),
-                    attrs,
-                    markoTagBody(
-                      node.body.body,
-                      [forRange.varName],
-                      node.body.attributeTags,
-                    ),
+              tag.replaceWith(
+                t.markoTag(
+                  t.stringLiteral("for"),
+                  attrs,
+                  markoTagBody(
+                    node.body.body,
+                    [forRange.varName],
+                    node.body.attributeTags,
                   ),
-                ));
+                ),
+              );
             } else {
               const whileTag = t.markoTag(
                 t.stringLiteral("while"),
@@ -526,7 +525,7 @@ function forInitToRange(
   }
 
   let varName: t.LVal | null = null;
-  let from: t.Expression | null = null;
+  let from: t.Expression | null | undefined;
 
   if (
     init.type === "VariableDeclaration" &&

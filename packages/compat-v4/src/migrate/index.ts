@@ -1,17 +1,18 @@
 import type { Visitor } from "@marko/compiler/babel-types";
-import ifDirective from "./if-directive";
-import loopDirective from "./loop-directive";
-import renderCalls from "./render-calls";
-import dynamicAttributes from "./dynamic-attributes";
+
 import bodyOnlyIfDirective from "./body-only-if-directive";
-import nonStandardTemplateLiterals from "./non-standard-template-literals";
-import includeDirective from "./include-directive";
-import legacyAttributeTags from "./legacy-attribute-tags";
-import keyModifier from "./key-modifier";
-import refAttribute from "./ref-attribute";
-import nativeTagNamespacedAttribute from "./native-tag-namespaced-attribute";
-import tagArguments from "./tag-arguments";
+import dynamicAttributes from "./dynamic-attributes";
 import hoistAttrTags from "./hoist-attr-tags";
+import ifDirective from "./if-directive";
+import includeDirective from "./include-directive";
+import keyModifier from "./key-modifier";
+import legacyAttributeTags from "./legacy-attribute-tags";
+import loopDirective from "./loop-directive";
+import nativeTagNamespacedAttribute from "./native-tag-namespaced-attribute";
+import nonStandardTemplateLiterals from "./non-standard-template-literals";
+import refAttribute from "./ref-attribute";
+import renderCalls from "./render-calls";
+import tagArguments from "./tag-arguments";
 
 export default [
   ifDirective,

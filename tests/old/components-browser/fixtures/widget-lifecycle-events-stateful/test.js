@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 var lifecycle = require("./lifecycle-recorder");
 
 module.exports = function (helpers) {
@@ -9,51 +9,56 @@ module.exports = function (helpers) {
 
   var targetEl = helpers.targetEl;
 
-  expect(targetEl.innerHTML).to.contain("Hello Frank!");
-  expect(targetEl.innerHTML).to.contain("10");
+  assert.ok(targetEl.innerHTML.includes("Hello Frank!"));
+  assert.ok(targetEl.innerHTML.includes("10"));
 
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
   ]);
 
-  expect(lifecycle.events[widget.getWidget("nestedStateful").id]).to.deep.equal(
-    ["init", "onRender:firstRender"],
-  );
+  assert.deepEqual(lifecycle.events[widget.getWidget("nestedStateful").id], [
+    "init",
+    "onRender:firstRender",
+  ]);
 
-  expect(lifecycle.events.foo).to.deep.equal(["init", "onRender:firstRender"]);
+  assert.deepEqual(lifecycle.events.foo, ["init", "onRender:firstRender"]);
 
   // NOTE: messageCount has an update handler
   widget.setState("messageCount", 999);
-  expect(targetEl.innerHTML).to.contain("Hello Frank!");
-  expect(targetEl.innerHTML).to.contain("10");
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.ok(targetEl.innerHTML.includes("Hello Frank!"));
+  assert.ok(targetEl.innerHTML.includes("10"));
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
   ]);
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain("Hello Frank!");
-  expect(targetEl.innerHTML).to.contain("999");
+  assert.ok(targetEl.innerHTML.includes("Hello Frank!"));
+  assert.ok(targetEl.innerHTML.includes("999"));
 
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
     "onUpdate",
   ]);
 
-  expect(lifecycle.events[widget.getWidget("nestedStateful").id]).to.deep.equal(
-    ["init", "onRender:firstRender", "onBeforeUpdate", "onUpdate", "onRender"],
-  );
+  assert.deepEqual(lifecycle.events[widget.getWidget("nestedStateful").id], [
+    "init",
+    "onRender:firstRender",
+    "onBeforeUpdate",
+    "onUpdate",
+    "onRender",
+  ]);
 
-  expect(lifecycle.events.foo).to.deep.equal(["init", "onRender:firstRender"]);
+  assert.deepEqual(lifecycle.events.foo, ["init", "onRender:firstRender"]);
 
   // NOTE: name does *not* have an update handler
   widget.setState("name", "Jane");
-  expect(targetEl.innerHTML).to.contain("Hello Frank!");
-  expect(targetEl.innerHTML).to.contain("999");
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.ok(targetEl.innerHTML.includes("Hello Frank!"));
+  assert.ok(targetEl.innerHTML.includes("999"));
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -61,10 +66,10 @@ module.exports = function (helpers) {
   ]);
   widget.update();
 
-  expect(targetEl.innerHTML).to.contain("Hello Jane!");
-  expect(targetEl.innerHTML).to.contain("999");
+  assert.ok(targetEl.innerHTML.includes("Hello Jane!"));
+  assert.ok(targetEl.innerHTML.includes("999"));
 
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -74,11 +79,15 @@ module.exports = function (helpers) {
     "onRender",
   ]);
 
-  expect(lifecycle.events[widget.getWidget("nestedStateful").id]).to.deep.equal(
-    ["init", "onRender:firstRender", "onBeforeUpdate", "onUpdate", "onRender"],
-  );
+  assert.deepEqual(lifecycle.events[widget.getWidget("nestedStateful").id], [
+    "init",
+    "onRender:firstRender",
+    "onBeforeUpdate",
+    "onUpdate",
+    "onRender",
+  ]);
 
-  expect(lifecycle.events.foo).to.deep.equal([
+  assert.deepEqual(lifecycle.events.foo, [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -90,7 +99,7 @@ module.exports = function (helpers) {
 
   widget.destroy();
 
-  expect(lifecycle.events[widget.id]).to.deep.equal([
+  assert.deepEqual(lifecycle.events[widget.id], [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -102,7 +111,7 @@ module.exports = function (helpers) {
     "onDestroy",
   ]);
 
-  expect(lifecycle.events[nestedStateful.id]).to.deep.equal([
+  assert.deepEqual(lifecycle.events[nestedStateful.id], [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",
@@ -112,7 +121,7 @@ module.exports = function (helpers) {
     "onDestroy",
   ]);
 
-  expect(lifecycle.events.foo).to.deep.equal([
+  assert.deepEqual(lifecycle.events.foo, [
     "init",
     "onRender:firstRender",
     "onBeforeUpdate",

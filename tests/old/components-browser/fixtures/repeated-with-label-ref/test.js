@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -20,6 +20,6 @@ module.exports = function (helpers) {
     inputs.push(widget.getEl("field[" + i + "]"));
   }
 
-  expect(inputs.length).to.equal(2);
-  expect(inputs[0].value).to.equal("name");
+  assert.equal(inputs.length, 2);
+  assert.equal(inputs[0].value, "name");
 };

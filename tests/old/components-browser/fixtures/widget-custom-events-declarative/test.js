@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 var pubsub = require("../../../utils/pubsub");
 
 module.exports = function (helpers) {
@@ -22,15 +22,15 @@ module.exports = function (helpers) {
   };
 
   widget.getWidget("customEvents").emitTestEvent1();
-  expect(received1.length).to.equal(1);
-  expect(received1[0].args.length).to.equal(3); // ['a', 'b', sourceWidget]
-  expect(received1[0].widget).to.equal(widget.getWidget("customEvents"));
+  assert.equal(received1.length, 1);
+  assert.equal(received1[0].args.length, 3); // ['a', 'b', sourceWidget]
+  assert.equal(received1[0].widget, widget.getWidget("customEvents"));
 
   pubsub.channel("customEvents-" + widget.id).emit("emitTestEvent2");
 
-  expect(received1.length).to.equal(1);
-  expect(received2.length).to.equal(1);
+  assert.equal(received1.length, 1);
+  assert.equal(received2.length, 1);
 
-  expect(received2[0].args.length).to.equal(1); // [sourceWidget]
-  expect(received2[0].widget).to.be.an("object");
+  assert.equal(received2[0].args.length, 1); // [sourceWidget]
+  assert.equal(typeof received2[0].widget, "object");
 };

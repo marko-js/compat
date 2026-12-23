@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {
@@ -11,7 +11,7 @@ module.exports = function (helpers) {
     label: "Bar",
   });
 
-  expect(widget.id).to.equal(oldId);
+  assert.equal(widget.id, oldId);
 };
 
 module.exports.skip_hydrate = "a split widget cannot re-render when hydrated";

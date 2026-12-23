@@ -1,9 +1,9 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 exports.templateData = {};
 
 exports.checkError = function (err) {
-  expect(err.toString()).to.contain(
-    "The <unless> tag requires a condition argument",
+  assert.ok(
+    err.toString().includes("The <unless> tag requires a condition argument"),
   );
 };

@@ -1,31 +1,36 @@
 import { types as t } from "@marko/compiler";
-import { getStart, parseExpression } from "@marko/babel-utils";
+import { getStart, parseExpression } from "@marko/compiler/babel-utils";
 
-const enum CODE {
-  ASTERISK = 42,
-  BACK_SLASH = 92,
-  BACKTICK = 96,
-  CARRIAGE_RETURN = 13,
-  CLOSE_CURLY_BRACE = 125,
-  CLOSE_PAREN = 41,
-  CLOSE_SQUARE_BRACKET = 93,
-  DOLLAR_SIGN = 36,
-  DOUBLE_QUOTE = 34,
-  FORWARD_SLASH = 47,
-  NEW_LINE = 10,
-  OPEN_CURLY_BRACE = 123,
-  OPEN_PAREN = 40,
-  OPEN_SQUARE_BRACKET = 91,
-  SINGLE_QUOTE = 39,
-  EXCLAMATION = 33,
+declare module "@marko/compiler/dist/types" {
+  interface NodeExtra {
+    raw?: string;
+  }
 }
+
+const CODE = {
+  ASTERISK: 42,
+  BACK_SLASH: 92,
+  BACKTICK: 96,
+  CARRIAGE_RETURN: 13,
+  CLOSE_CURLY_BRACE: 125,
+  CLOSE_PAREN: 41,
+  CLOSE_SQUARE_BRACKET: 93,
+  DOLLAR_SIGN: 36,
+  DOUBLE_QUOTE: 34,
+  FORWARD_SLASH: 47,
+  NEW_LINE: 10,
+  OPEN_CURLY_BRACE: 123,
+  OPEN_PAREN: 40,
+  OPEN_SQUARE_BRACKET: 91,
+  SINGLE_QUOTE: 39,
+  EXCLAMATION: 33,
+} as const;
 
 export function parseNonStandardTemplateLiteral(
   file: t.BabelFile,
   string: t.StringLiteral,
 ) {
-  const { extra } = string;
-  let value = extra?.raw as string | undefined;
+  let value = string.extra?.raw;
   if (typeof value !== "string") return;
   value = value.slice(1, -1);
   const { length } = value;

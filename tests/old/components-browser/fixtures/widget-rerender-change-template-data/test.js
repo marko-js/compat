@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var targetEl = helpers.targetEl;
@@ -9,5 +9,5 @@ module.exports = function (helpers) {
     },
   });
 
-  expect(targetEl.innerHTML).to.contain("Test is 1");
+  assert.ok(targetEl.innerHTML.includes("Test is 1"));
 };

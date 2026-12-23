@@ -1,4 +1,4 @@
-var expect = require("chai").expect;
+var assert = require("assert/strict");
 
 module.exports = function (helpers) {
   var widget = helpers.mount(require.resolve("./index"), {});
@@ -14,10 +14,10 @@ module.exports = function (helpers) {
 
   widget.emit("foo", "a", "b");
 
-  expect(fooEvent[0]).to.equal("a");
+  assert.equal(fooEvent[0], "a");
 
-  expect(fooEvent[1]).to.equal("b");
-  expect(fooEventThis).to.equal(widget);
+  assert.equal(fooEvent[1], "b");
+  assert.equal(fooEventThis, widget);
 
   fooEvent = null;
 
@@ -25,5 +25,5 @@ module.exports = function (helpers) {
 
   widget.emit("foo", "a", "b");
 
-  expect(fooEvent).to.equal(null);
+  assert.equal(fooEvent, null);
 };

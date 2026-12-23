@@ -1,5 +1,5 @@
 import { types as t } from "@marko/compiler";
-import { diagnosticDeprecate } from "@marko/babel-utils";
+import { diagnosticDeprecate } from "@marko/compiler/babel-utils";
 
 export default {
   MarkoAttribute(attr) {

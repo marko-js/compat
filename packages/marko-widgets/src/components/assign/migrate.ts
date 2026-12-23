@@ -5,7 +5,7 @@ import {
   getEnd,
   getStart,
   parseExpression,
-} from "@marko/babel-utils";
+} from "@marko/compiler/babel-utils";
 
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {
