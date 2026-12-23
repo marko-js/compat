@@ -1,6 +1,6 @@
 {
   "name": "marko-widgets",
-  "version": "8.0.19",
+  "version": "8.0.20",
   "homepage": "https://github.com/marko-js/compat/blob/main/README.md",
   "bugs": "https://github.com/marko-js/compat/issues/new?template=Bug_report.md",
   "license": "MIT",
@@ -34,8 +34,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@marko/compat-utils": "^1.0.3",
-    "@marko/compat-v4": "^1.0.13",
+    "@marko/compat-utils": "^1.0.4",
+    "@marko/compat-v4": "^1.0.14",
     "raptor-dom": "^1.1.1",
     "raptor-renderer": "^1.5.0"
   },
