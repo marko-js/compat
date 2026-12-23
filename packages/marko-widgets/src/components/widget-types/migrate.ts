@@ -7,8 +7,6 @@ import {
   getTemplateId,
 } from "@marko/compiler/babel-utils";
 
-import { addScript } from "../../util/add-script";
-
 export default {
   exit(tag: t.NodePath<t.MarkoTag>) {
     if (!tag.node.attributes.length) {
@@ -56,17 +54,17 @@ export default {
           request.replace(/^\.\/?$/, "./index"),
         ),
       ));
-      addScript(
-        file,
-        `./${path.basename(templateFileName)}.${name.replace(
+      meta.deps.push({
+        type: "js",
+        virtualPath: `./${path.basename(templateFileName)}.${name.replace(
           /[/\\:]/g,
           "_",
         )}.register.js`,
-        {
-          cjs: `require("${registryPath}").r("${id}",()=>require("marko-widgets").defineWidget(require("${request}")));`,
-          esm: `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${id}",()=>defineWidget(widget));import widget from "${request}";`,
-        },
-      );
+        code: ({ modules }) =>
+          modules === "cjs"
+            ? `require("${registryPath}").r("${id}",()=>require("marko-widgets").defineWidget(require("${request}")));`
+            : `import {defineWidget} from "marko-widgets";import {r} from "${registryPath}";r("${id}",()=>defineWidget(widget));import widget from "${request}";`,
+      });
     }
 
     diagnosticDeprecate(tag, {
